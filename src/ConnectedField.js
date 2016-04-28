@@ -1,5 +1,4 @@
 import React, { Component, PropTypes } from 'react'
-import isClass from 'is-class'
 import { connect } from 'react-redux'
 import createFieldProps from './createFieldProps'
 import bindActionData from './bindActionData'
@@ -41,8 +40,7 @@ const createConnectedField = ({
 
     render() {
       const { component, defaultValue, ...props } = this.props
-      const factory = isClass(component) ? React.createFactory(component) : component
-      return factory(
+      return React.createElement(component,
         createFieldProps(
           getIn,
           name,
@@ -57,7 +55,7 @@ const createConnectedField = ({
   }
 
   ConnectedField.propTypes = {
-    component: PropTypes.func.isRequired,
+    component: PropTypes.oneOfType([ PropTypes.func, PropTypes.string ]).isRequired,
     defaultValue: PropTypes.any
   }
 
@@ -73,7 +71,6 @@ const createConnectedField = ({
       state: getIn(getFormState(state), `fields.${name}`),
       asyncError: getIn(getFormState(state), `asyncErrors.${name}`),
       submitError: getIn(getFormState(state), `submitErrors.${name}`),
-      submitFailed: getIn(getFormState(state), 'submitFailed'),
       _value: ownProps.value // save value passed in (for checkboxes)
     }),
     actions,
