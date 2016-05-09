@@ -15,8 +15,8 @@ const customizer = (obj, other) => {
   return void 0
 }
 
-const deepEqualValues = (a, b) => {
+const deepEqual = (a, b) => {
   return isEqualWith(a, b, customizer)
 }
 
-export default deepEqualValues
+export default deepEqual
