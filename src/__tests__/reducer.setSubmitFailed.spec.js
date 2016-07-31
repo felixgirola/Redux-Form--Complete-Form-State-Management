@@ -36,6 +36,24 @@ const describeSetSubmitFailed = (reducer, expect, { fromJS }) => () => {
       })
   })
 
+  it('should clear submitSucceeded flag on submitFailed', () => {
+    const state = reducer(fromJS({
+      foo: {
+        doesnt: 'matter',
+        should: 'notchange',
+        submitting: true,
+        submitSucceeded: true
+      }
+    }), setSubmitFailed('foo'))
+    expect(state)
+      .toEqualMap({
+        foo: {
+          doesnt: 'matter',
+          should: 'notchange',
+          submitFailed: true
+        }
+      })
+  })
 
   it('should mark fields provided as touched', () => {
     const state = reducer(fromJS({
